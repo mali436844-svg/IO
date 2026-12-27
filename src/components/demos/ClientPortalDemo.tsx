@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 interface ProjectRow {
   id: string;
@@ -174,8 +174,21 @@ export function ClientPortalDemo() {
       <AnimatePresence>
         {showAdd && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-slate-900/40" onClick={() => setShowAdd(false)} />
-            <form onSubmit={addProject} className="relative z-10 bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-3 border border-[#DFDCD6]">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-slate-900/40"
+              onClick={() => setShowAdd(false)}
+            />
+            <motion.form
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.18 }}
+              onSubmit={addProject}
+              className="relative z-10 bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-3 border border-[#DFDCD6]"
+            >
               <h3 className="text-[17px] font-bold">Add Client Project</h3>
               <input
                 type="text"
@@ -201,7 +214,7 @@ export function ClientPortalDemo() {
               <button type="button" onClick={() => setShowAdd(false)} className="w-full py-1 text-[12px] text-[#64748B] cursor-pointer">
                 Cancel
               </button>
-            </form>
+            </motion.form>
           </div>
         )}
       </AnimatePresence>

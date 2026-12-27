@@ -230,7 +230,7 @@ export function StoriesPage({ onShare, onNavigate }: StoriesPageProps) {
                         <div className="absolute inset-0 bg-[#0F172A]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                           <span className="px-3.5 py-1.5 rounded-full bg-white text-[#0F172A] text-[12px] font-bold inline-flex items-center gap-1.5">
                             <ExternalLink className="w-3.5 h-3.5 text-[#0A66C2]" />
-                            Inspect Screenshots
+                            {isAr ? "عرض لقطات الشاشة" : "Inspect Screenshots"}
                           </span>
                         </div>
                       </button>
@@ -259,7 +259,7 @@ export function StoriesPage({ onShare, onNavigate }: StoriesPageProps) {
                       className="px-3.5 py-2 rounded-full border border-[#CBD5E1] text-[#334155] text-[12px] font-semibold flex items-center gap-1 cursor-pointer"
                     >
                       <Share2 className="w-3.5 h-3.5 text-[#0A66C2]" />
-                      <span>Link</span>
+                      <span>{isAr ? "رابط" : "Link"}</span>
                     </button>
                   </div>
                 </article>
@@ -406,14 +406,14 @@ export function StoriesPage({ onShare, onNavigate }: StoriesPageProps) {
                   onClick={() => setBuildMode("desktop")}
                   className={`px-3 py-1 rounded-full text-[12px] font-bold cursor-pointer ${buildMode === "desktop" ? "bg-[#0A66C2] text-white" : "text-[#475569]"}`}
                 >
-                  Desktop
+                  {isAr ? "كمبيوتر" : "Desktop"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setBuildMode("mobile")}
                   className={`px-3 py-1 rounded-full text-[12px] font-bold cursor-pointer ${buildMode === "mobile" ? "bg-[#0A66C2] text-white" : "text-[#475569]"}`}
                 >
-                  Mobile
+                  {isAr ? "جوال" : "Mobile"}
                 </button>
               </div>
               <div className="rounded-xl bg-[#F1F5F9] p-2 flex justify-center">
@@ -429,7 +429,7 @@ export function StoriesPage({ onShare, onNavigate }: StoriesPageProps) {
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0A66C2] text-white text-[13px] font-bold"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Open Live Demo</span>
+                <span>{isAr ? "افتح العرض الحي" : "Open Live Demo"}</span>
               </a>
             </motion.div>
           </div>

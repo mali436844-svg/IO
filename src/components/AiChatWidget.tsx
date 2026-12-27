@@ -90,6 +90,22 @@ export function AiChatWidget({
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [msgs, open]);
 
+  useEffect(() => {
+    setMsgs((prev) => {
+      if (prev.length !== 1 || prev[0].id !== "init") return prev;
+      return [
+        {
+          id: "init",
+          from: "bot",
+          text: isAr
+            ? `أهلاً! أعرض لك الآن أسعار ${market === "us" ? "السوق الأمريكي/العالمي" : "الشرق الأوسط"} (${currency}). اختر خدمة بالأسفل:`
+            : `Hi! Showing ${market === "us" ? "USA / Global" : "Middle East"} pricing (${currency}). Tap a service below for Standard & Full-Service rates:`,
+          showWaCard: true,
+        },
+      ];
+    });
+  }, [isAr, market, currency]);
+
   const sendTopic = (key: keyof typeof TOPICS) => {
     const t = TOPICS[key];
     const rangeStr = `${formatRegionalPrice(t.standard, currency)} – ${formatRegionalPrice(t.growth, currency)}`;

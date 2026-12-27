@@ -188,7 +188,7 @@ export function ContactPage({ presetService, onSharePortfolio }: ContactPageProp
                     rel="noopener noreferrer"
                     className="text-[#16A34A] font-semibold shrink-0 hover:underline"
                   >
-                    Open WA
+                    {isAr ? "فتح واتساب" : "Open WA"}
                   </a>
                 </div>
               ))}
@@ -221,7 +221,7 @@ export function ContactPage({ presetService, onSharePortfolio }: ContactPageProp
                   <span>{ALIRAZA_WHATSAPP_DISPLAY}</span>
                   <button type="button" onClick={copyText} className="text-[#0A66C2] font-bold flex items-center gap-1 cursor-pointer">
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copied ? "Copied" : "Copy"}
+                    {copied ? (isAr ? "تم النسخ" : "Copied") : (isAr ? "نسخ" : "Copy")}
                   </button>
                 </div>
                 <pre className="whitespace-pre-wrap text-[12.5px] leading-relaxed text-[#1E293B] font-sans">
